@@ -24,43 +24,41 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0emessages.proto\x12!hamiltonjlucas.formularium_atomic\"\x07\n\x05\x45mpty\"5\n\x12\x41\x30\x46romComptonInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\x10\n\x08lambda_C\x18\x02 \x01(\x01\";\n\x11\x42ohrMagnetonInput\x12\x0b\n\x03\x65_C\x18\x01 \x01(\x01\x12\x0c\n\x04hbar\x18\x02 \x01(\x01\x12\x0b\n\x03m_e\x18\x03 \x01(\x01\"F\n\x0f\x42ohrRadiusInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\t\n\x01\x63\x18\x02 \x01(\x01\x12\x0c\n\x04hbar\x18\x03 \x01(\x01\x12\x0b\n\x03m_e\x18\x04 \x01(\x01\"L\n\x15\x43lassicalERadiusInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\t\n\x01\x63\x18\x02 \x01(\x01\x12\x0c\n\x04hbar\x18\x03 \x01(\x01\x12\x0b\n\x03m_e\x18\x04 \x01(\x01\"4\n\x0c\x43omptonInput\x12\t\n\x01\x63\x18\x01 \x01(\x01\x12\x0c\n\x04hbar\x18\x02 \x01(\x01\x12\x0b\n\x03m_e\x18\x03 \x01(\x01\"+\n\rREFromA0Input\x12\x0b\n\x03\x61_0\x18\x01 \x01(\x01\x12\r\n\x05\x61lpha\x18\x02 \x01(\x01\"3\n\x12ReFromAnomalyInput\x12\x0b\n\x03\x61_e\x18\x01 \x01(\x01\x12\x10\n\x08lambda_C\x18\x02 \x01(\x01\"5\n\x12ReFromComptonInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\x10\n\x08lambda_C\x18\x02 \x01(\x01\"K\n\x14RydbergConstantInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\t\n\x01\x63\x18\x02 \x01(\x01\x12\x0c\n\x04hbar\x18\x03 \x01(\x01\x12\x0b\n\x03m_e\x18\x04 \x01(\x01\";\n\x12RydbergEnergyInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\t\n\x01\x63\x18\x02 \x01(\x01\x12\x0b\n\x03m_e\x18\x03 \x01(\x01\"2\n\x14RydbergFromBohrInput\x12\x0b\n\x03\x61_0\x18\x01 \x01(\x01\x12\r\n\x05\x61lpha\x18\x02 \x01(\x01\":\n\x17RydbergFromComptonInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\x10\n\x08lambda_C\x18\x02 \x01(\x01\"\x1f\n\x0eSchwingerInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\"\x1b\n\x0cThomsonInput\x12\x0b\n\x03r_e\x18\x01 \x01(\x01\"2\n\x14ThomsonFromBohrInput\x12\x0b\n\x03\x61_0\x18\x01 \x01(\x01\x12\r\n\x05\x61lpha\x18\x02 \x01(\x01\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0emessages.proto\x12!hamiltonjlucas.formularium_atomic\"5\n\x12\x41\x30\x46romComptonInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\x10\n\x08lambda_C\x18\x02 \x01(\x01\";\n\x11\x42ohrMagnetonInput\x12\x0b\n\x03\x65_C\x18\x01 \x01(\x01\x12\x0c\n\x04hbar\x18\x02 \x01(\x01\x12\x0b\n\x03m_e\x18\x03 \x01(\x01\"F\n\x0f\x42ohrRadiusInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\t\n\x01\x63\x18\x02 \x01(\x01\x12\x0c\n\x04hbar\x18\x03 \x01(\x01\x12\x0b\n\x03m_e\x18\x04 \x01(\x01\"L\n\x15\x43lassicalERadiusInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\t\n\x01\x63\x18\x02 \x01(\x01\x12\x0c\n\x04hbar\x18\x03 \x01(\x01\x12\x0b\n\x03m_e\x18\x04 \x01(\x01\"4\n\x0c\x43omptonInput\x12\t\n\x01\x63\x18\x01 \x01(\x01\x12\x0c\n\x04hbar\x18\x02 \x01(\x01\x12\x0b\n\x03m_e\x18\x03 \x01(\x01\"+\n\rREFromA0Input\x12\x0b\n\x03\x61_0\x18\x01 \x01(\x01\x12\r\n\x05\x61lpha\x18\x02 \x01(\x01\"3\n\x12ReFromAnomalyInput\x12\x0b\n\x03\x61_e\x18\x01 \x01(\x01\x12\x10\n\x08lambda_C\x18\x02 \x01(\x01\"5\n\x12ReFromComptonInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\x10\n\x08lambda_C\x18\x02 \x01(\x01\"K\n\x14RydbergConstantInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\t\n\x01\x63\x18\x02 \x01(\x01\x12\x0c\n\x04hbar\x18\x03 \x01(\x01\x12\x0b\n\x03m_e\x18\x04 \x01(\x01\";\n\x12RydbergEnergyInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\t\n\x01\x63\x18\x02 \x01(\x01\x12\x0b\n\x03m_e\x18\x03 \x01(\x01\"2\n\x14RydbergFromBohrInput\x12\x0b\n\x03\x61_0\x18\x01 \x01(\x01\x12\r\n\x05\x61lpha\x18\x02 \x01(\x01\":\n\x17RydbergFromComptonInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\x12\x10\n\x08lambda_C\x18\x02 \x01(\x01\"\x1f\n\x0eSchwingerInput\x12\r\n\x05\x61lpha\x18\x01 \x01(\x01\"\x1b\n\x0cThomsonInput\x12\x0b\n\x03r_e\x18\x01 \x01(\x01\"2\n\x14ThomsonFromBohrInput\x12\x0b\n\x03\x61_0\x18\x01 \x01(\x01\x12\r\n\x05\x61lpha\x18\x02 \x01(\x01\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'messages_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_EMPTY']._serialized_start=53
-  _globals['_EMPTY']._serialized_end=60
-  _globals['_A0FROMCOMPTONINPUT']._serialized_start=62
-  _globals['_A0FROMCOMPTONINPUT']._serialized_end=115
-  _globals['_BOHRMAGNETONINPUT']._serialized_start=117
-  _globals['_BOHRMAGNETONINPUT']._serialized_end=176
-  _globals['_BOHRRADIUSINPUT']._serialized_start=178
-  _globals['_BOHRRADIUSINPUT']._serialized_end=248
-  _globals['_CLASSICALERADIUSINPUT']._serialized_start=250
-  _globals['_CLASSICALERADIUSINPUT']._serialized_end=326
-  _globals['_COMPTONINPUT']._serialized_start=328
-  _globals['_COMPTONINPUT']._serialized_end=380
-  _globals['_REFROMA0INPUT']._serialized_start=382
-  _globals['_REFROMA0INPUT']._serialized_end=425
-  _globals['_REFROMANOMALYINPUT']._serialized_start=427
-  _globals['_REFROMANOMALYINPUT']._serialized_end=478
-  _globals['_REFROMCOMPTONINPUT']._serialized_start=480
-  _globals['_REFROMCOMPTONINPUT']._serialized_end=533
-  _globals['_RYDBERGCONSTANTINPUT']._serialized_start=535
-  _globals['_RYDBERGCONSTANTINPUT']._serialized_end=610
-  _globals['_RYDBERGENERGYINPUT']._serialized_start=612
-  _globals['_RYDBERGENERGYINPUT']._serialized_end=671
-  _globals['_RYDBERGFROMBOHRINPUT']._serialized_start=673
-  _globals['_RYDBERGFROMBOHRINPUT']._serialized_end=723
-  _globals['_RYDBERGFROMCOMPTONINPUT']._serialized_start=725
-  _globals['_RYDBERGFROMCOMPTONINPUT']._serialized_end=783
-  _globals['_SCHWINGERINPUT']._serialized_start=785
-  _globals['_SCHWINGERINPUT']._serialized_end=816
-  _globals['_THOMSONINPUT']._serialized_start=818
-  _globals['_THOMSONINPUT']._serialized_end=845
-  _globals['_THOMSONFROMBOHRINPUT']._serialized_start=847
-  _globals['_THOMSONFROMBOHRINPUT']._serialized_end=897
+  _globals['_A0FROMCOMPTONINPUT']._serialized_start=53
+  _globals['_A0FROMCOMPTONINPUT']._serialized_end=106
+  _globals['_BOHRMAGNETONINPUT']._serialized_start=108
+  _globals['_BOHRMAGNETONINPUT']._serialized_end=167
+  _globals['_BOHRRADIUSINPUT']._serialized_start=169
+  _globals['_BOHRRADIUSINPUT']._serialized_end=239
+  _globals['_CLASSICALERADIUSINPUT']._serialized_start=241
+  _globals['_CLASSICALERADIUSINPUT']._serialized_end=317
+  _globals['_COMPTONINPUT']._serialized_start=319
+  _globals['_COMPTONINPUT']._serialized_end=371
+  _globals['_REFROMA0INPUT']._serialized_start=373
+  _globals['_REFROMA0INPUT']._serialized_end=416
+  _globals['_REFROMANOMALYINPUT']._serialized_start=418
+  _globals['_REFROMANOMALYINPUT']._serialized_end=469
+  _globals['_REFROMCOMPTONINPUT']._serialized_start=471
+  _globals['_REFROMCOMPTONINPUT']._serialized_end=524
+  _globals['_RYDBERGCONSTANTINPUT']._serialized_start=526
+  _globals['_RYDBERGCONSTANTINPUT']._serialized_end=601
+  _globals['_RYDBERGENERGYINPUT']._serialized_start=603
+  _globals['_RYDBERGENERGYINPUT']._serialized_end=662
+  _globals['_RYDBERGFROMBOHRINPUT']._serialized_start=664
+  _globals['_RYDBERGFROMBOHRINPUT']._serialized_end=714
+  _globals['_RYDBERGFROMCOMPTONINPUT']._serialized_start=716
+  _globals['_RYDBERGFROMCOMPTONINPUT']._serialized_end=774
+  _globals['_SCHWINGERINPUT']._serialized_start=776
+  _globals['_SCHWINGERINPUT']._serialized_end=807
+  _globals['_THOMSONINPUT']._serialized_start=809
+  _globals['_THOMSONINPUT']._serialized_end=836
+  _globals['_THOMSONFROMBOHRINPUT']._serialized_start=838
+  _globals['_THOMSONFROMBOHRINPUT']._serialized_end=888
 # @@protoc_insertion_point(module_scope)
