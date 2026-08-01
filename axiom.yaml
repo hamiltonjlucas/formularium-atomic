@@ -1,0 +1,89 @@
+name: hamiltonjlucas/formularium-atomic
+version: 0.1.0
+language: python
+imports:
+- package: hamiltonjlucas/formularium-types
+  version: 0.1.0
+  messages:
+  - SynthesizeShardRequest
+  - StructureReport
+  - FormulaSpec
+  - FormulaResult
+  - DimensionCheck
+  - DeriveReport
+  - SweepReport
+  - GraphReport
+  - BuckinghamSet
+  - SynthesizeEvent
+  - GraphEdge
+  - SynthesizedRelation
+  - QuantitySpec
+  - DimensionsReport
+  - DerivationResult
+  - RelationCandidate
+  - SynthesisStats
+  - CentralityEntry
+  - ConstantSpec
+  - DomainCatalog
+  - Catalog
+  - ValidationReport
+  - GraphNode
+  - BuckinghamGroup
+  - BuckinghamReport
+  - ValidationIssue
+  - UnitConversionCheck
+  - UnitsReport
+  - DiscoverReport
+description: 'Formularium atomic physics: Bohr radius, Rydberg, Compton wavelength, Thomson scattering,
+  Schwinger effect. 15 formula compute nodes (natural units, GeV powers) plus GetCatalog. Part of the
+  Formularium axiom-native physics catalog.'
+license: Apache-2.0
+nodes:
+- name: A0FromCompton
+  input: A0FromComptonInput
+  output: FormulaResult
+- name: BohrMagneton
+  input: BohrMagnetonInput
+  output: FormulaResult
+- name: BohrRadius
+  input: BohrRadiusInput
+  output: FormulaResult
+- name: ClassicalERadius
+  input: ClassicalERadiusInput
+  output: FormulaResult
+- name: Compton
+  input: ComptonInput
+  output: FormulaResult
+- name: REFromA0
+  input: REFromA0Input
+  output: FormulaResult
+- name: ReFromAnomaly
+  input: ReFromAnomalyInput
+  output: FormulaResult
+- name: ReFromCompton
+  input: ReFromComptonInput
+  output: FormulaResult
+- name: RydbergConstant
+  input: RydbergConstantInput
+  output: FormulaResult
+- name: RydbergEnergy
+  input: RydbergEnergyInput
+  output: FormulaResult
+- name: RydbergFromBohr
+  input: RydbergFromBohrInput
+  output: FormulaResult
+- name: RydbergFromCompton
+  input: RydbergFromComptonInput
+  output: FormulaResult
+- name: Schwinger
+  input: SchwingerInput
+  output: FormulaResult
+- name: Thomson
+  input: ThomsonInput
+  output: FormulaResult
+- name: ThomsonFromBohr
+  input: ThomsonFromBohrInput
+  output: FormulaResult
+- name: GetCatalog
+  input: Empty
+  output: DomainCatalog
