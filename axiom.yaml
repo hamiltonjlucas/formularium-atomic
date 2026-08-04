@@ -1,5 +1,5 @@
 name: hamiltonjlucas/formularium-atomic
-version: 0.2.0
+version: 0.3.0
 language: python
 description: 'Formularium atomic physics: Bohr radius, Rydberg, Compton wavelength, Thomson scattering,
   Schwinger effect. 15 formula compute nodes (natural units, GeV powers) plus GetCatalog. Part of the
@@ -55,36 +55,36 @@ nodes:
   input: Empty
   output: DomainCatalog
 imports:
-- package: hamiltonjlucas/formularium-constants
-  version: 0.2.0
+- package: hamiltonjlucas/formularium-types
+  version: 0.3.0
   messages:
-  - DimensionCheck
-  - BuckinghamReport
-  - SynthesizeShardRequest
-  - CentralityEntry
-  - StructureReport
-  - GraphNode
-  - GraphReport
-  - SweepReport
-  - DomainCatalog
-  - UnitConversionCheck
-  - DeriveReport
-  - FormulaResult
-  - ValidationIssue
-  - QuantitySpec
-  - DerivationResult
-  - SynthesisStats
-  - SynthesizeEvent
-  - DimensionsReport
-  - GraphEdge
-  - FormulaSpec
-  - BuckinghamGroup
-  - DiscoverReport
+  - Catalog
   - SynthesizedRelation
   - Empty
+  - DimensionCheck
+  - UnitConversionCheck
+  - GraphNode
+  - GraphReport
+  - BuckinghamReport
   - ConstantSpec
-  - Catalog
-  - UnitsReport
+  - ValidationReport
+  - GraphEdge
+  - BuckinghamGroup
+  - DiscoverReport
+  - FormulaSpec
   - BuckinghamSet
   - RelationCandidate
-  - ValidationReport
+  - SweepReport
+  - ValidationIssue
+  - SynthesisStats
+  - SynthesizeEvent
+  - QuantitySpec
+  - DerivationResult
+  - SynthesizeShardRequest
+  - StructureReport
+  - DimensionsReport
+  - UnitsReport
+  - FormulaResult
+  - DomainCatalog
+  - DeriveReport
+  - CentralityEntry
