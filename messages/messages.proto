@@ -9,97 +9,134 @@ package hamiltonjlucas.formularium_atomic;
 
 // Inputs for A0FromCompton (Bohr radius from the Compton wavelength): computes a_0 via Eq(a_0, lambda_C/(2*pi*alpha)). Natural units (GeV powers).
 message A0FromComptonInput {
+  // Fine-structure constant (dimensionless).
   double alpha = 1;
+  // Electron Compton wavelength (m).
   double lambda_C = 2;
 }
 
 // Inputs for BohrMagneton (Bohr magneton): computes mu_B via Eq(mu_B, e_C*hbar/(2*m_e)). Natural units (GeV powers).
 message BohrMagnetonInput {
+  // Elementary charge (SI, C).
   double e_C = 1;
+  // Reduced Planck constant (J*s).
   double hbar = 2;
+  // Electron mass (GeV).
   double m_e = 3;
 }
 
 // Inputs for BohrRadius (Bohr radius): computes a_0 via Eq(a_0, hbar/(m_e*c*alpha)). Natural units (GeV powers).
 message BohrRadiusInput {
+  // Fine-structure constant (dimensionless).
   double alpha = 1;
+  // Speed of light (m/s).
   double c = 2;
+  // Reduced Planck constant (J*s).
   double hbar = 3;
+  // Electron mass (GeV).
   double m_e = 4;
 }
 
 // Inputs for ClassicalERadius (Classical electron radius): computes r_e via Eq(r_e, alpha*hbar/(m_e*c)). Natural units (GeV powers).
 message ClassicalERadiusInput {
+  // Fine-structure constant (dimensionless).
   double alpha = 1;
+  // Speed of light (m/s).
   double c = 2;
+  // Reduced Planck constant (J*s).
   double hbar = 3;
+  // Electron mass (GeV).
   double m_e = 4;
 }
 
 // Inputs for Compton (Electron Compton wavelength): computes lambda_C via Eq(lambda_C, 2*pi*hbar/(m_e*c)). Natural units (GeV powers).
 message ComptonInput {
+  // Speed of light (m/s).
   double c = 1;
+  // Reduced Planck constant (J*s).
   double hbar = 2;
+  // Electron mass (GeV).
   double m_e = 3;
 }
 
 // Inputs for REFromA0 (Classical radius from the Bohr radius): computes r_e via Eq(r_e, alpha**2*a_0). Natural units (GeV powers).
 message REFromA0Input {
+  // Bohr radius (m).
   double a_0 = 1;
+  // Fine-structure constant (dimensionless).
   double alpha = 2;
 }
 
 // Inputs for ReFromAnomaly (Classical electron radius as anomaly times Compton wavelength): computes r_e via Eq(r_e, a_e*lambda_C). Natural units (GeV powers).
 message ReFromAnomalyInput {
+  // Electron anomalous magnetic moment (dimensionless).
   double a_e = 1;
+  // Electron Compton wavelength (m).
   double lambda_C = 2;
 }
 
 // Inputs for ReFromCompton (Classical electron radius from Compton wavelength): computes r_e via Eq(r_e, alpha*lambda_C/(2*pi)). Natural units (GeV powers).
 message ReFromComptonInput {
+  // Fine-structure constant (dimensionless).
   double alpha = 1;
+  // Electron Compton wavelength (m).
   double lambda_C = 2;
 }
 
 // Inputs for RydbergConstant (Rydberg constant): computes R_inf via Eq(R_inf, alpha**2*m_e*c/(4*pi*hbar)). Natural units (GeV powers).
 message RydbergConstantInput {
+  // Fine-structure constant (dimensionless).
   double alpha = 1;
+  // Speed of light (m/s).
   double c = 2;
+  // Reduced Planck constant (J*s).
   double hbar = 3;
+  // Electron mass (GeV).
   double m_e = 4;
 }
 
 // Inputs for RydbergEnergy (Rydberg energy): computes Ry via Eq(Ry, alpha**2*m_e*c**2/2). Natural units (GeV powers).
 message RydbergEnergyInput {
+  // Fine-structure constant (dimensionless).
   double alpha = 1;
+  // Speed of light (m/s).
   double c = 2;
+  // Electron mass (GeV).
   double m_e = 3;
 }
 
 // Inputs for RydbergFromBohr (Rydberg constant from Bohr radius): computes R_inf via Eq(R_inf, alpha/(4*pi*a_0)). Natural units (GeV powers).
 message RydbergFromBohrInput {
+  // Bohr radius (m).
   double a_0 = 1;
+  // Fine-structure constant (dimensionless).
   double alpha = 2;
 }
 
 // Inputs for RydbergFromCompton (Rydberg constant from Compton wavelength): computes R_inf via Eq(R_inf, alpha**2/(2*lambda_C)). Natural units (GeV powers).
 message RydbergFromComptonInput {
+  // Fine-structure constant (dimensionless).
   double alpha = 1;
+  // Electron Compton wavelength (m).
   double lambda_C = 2;
 }
 
 // Inputs for Schwinger (Schwinger anomalous magnetic moment): computes a_e via Eq(a_e, alpha/(2*pi)). Natural units (GeV powers).
 message SchwingerInput {
+  // Fine-structure constant (dimensionless).
   double alpha = 1;
 }
 
 // Inputs for Thomson (Thomson cross section): computes sigma_T via Eq(sigma_T, 8*pi/3*r_e**2). Natural units (GeV powers).
 message ThomsonInput {
+  // Classical electron radius (m).
   double r_e = 1;
 }
 
 // Inputs for ThomsonFromBohr (Thomson cross-section from Bohr radius): computes sigma_T via Eq(sigma_T, 8*pi*a_0**2*alpha**4/3). Natural units (GeV powers).
 message ThomsonFromBohrInput {
+  // Bohr radius (m).
   double a_0 = 1;
+  // Fine-structure constant (dimensionless).
   double alpha = 2;
 }
