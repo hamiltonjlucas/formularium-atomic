@@ -47,6 +47,7 @@ message ConstantSpec {
   string source = 8;
   // Alternative symbols this constant is known by.
   repeated string aliases = 9;
+  // Free-text commentary — caveats, derivation sketch, or open questions; may be long.
   string notes = 10;
   // Formula ids especially relevant to this constant.
   repeated string related_formulas = 11;
@@ -55,12 +56,15 @@ message ConstantSpec {
 // A physical quantity that appears in formulas but has no single catalog-fixed value
 // (couplings, generic masses, derived-but-not-tabulated quantities).
 message QuantitySpec {
+  // Catalog symbol, e.g. "g", "v", "y_f". Unique within its owning domain package.
   string symbol = 1;
+  // Human-readable name, e.g. "SU(2)_L gauge coupling".
   string name = 2;
   // Natural-units mass dimension (hbar = c = 1).
   double mass_dim = 3;
   // parameter | coupling | observable | derived.
   string kind = 4;
+  // Free-text commentary — physical meaning, defining relation, or caveats.
   string notes = 5;
 }
 
@@ -69,6 +73,7 @@ message QuantitySpec {
 message FormulaSpec {
   // Stable formula id, e.g. "W_mass". Unique across the catalog.
   string id = 1;
+  // Human-readable name, e.g. "W mass from the weak coupling and VEV".
   string name = 2;
   // Verbatim sympy-parseable expression, always of the form "Eq(lhs, rhs)".
   string expression = 3;
@@ -80,8 +85,11 @@ message FormulaSpec {
   string computes = 6;
   // Evidence tier: established | derived | conjecture.
   string tier = 7;
+  // Where the formula comes from, e.g. "electroweak theory", "derived", a paper reference.
   string provenance = 8;
+  // Literature references (arXiv ids, DOIs) supporting the formula.
   repeated string refs = 9;
+  // Free-text commentary — caveats, alternate forms, or derivation notes.
   string notes = 10;
   // Dimensional-consistency annotation, e.g. "consistent (mass_dim 1)".
   string dimensional_check = 11;
@@ -94,6 +102,7 @@ message FormulaResult {
   // The evaluated result, in natural units (GeV powers) unless the formula's spec says
   // otherwise. Its meaning is `computes`.
   double value = 1;
+  // The FormulaSpec.id of the formula that produced this value, e.g. "W_mass".
   string formula_id = 2;
   // str(lhs) of the formula — what `value` is, e.g. "M_W", "M_Pl**2", "M_W/M_Z".
   string computes = 3;
@@ -105,6 +114,7 @@ message FormulaResult {
 message DomainCatalog {
   // Domain short name, e.g. "electroweak".
   string domain = 1;
+  // Every formula this domain package owns.
   repeated FormulaSpec formulas = 2;
   // Quantities referenced by this domain's formulas (may repeat across domains).
   repeated QuantitySpec quantities = 3;
@@ -112,7 +122,9 @@ message DomainCatalog {
 
 // The full assembled catalog: every constant plus every domain's formulas/quantities.
 message Catalog {
+  // Every catalog constant.
   repeated ConstantSpec constants = 1;
+  // Every domain package's formulas and referenced quantities.
   repeated DomainCatalog domains = 2;
 }
 
@@ -124,31 +136,44 @@ message ValidationIssue {
   string severity = 1;
   // What the issue is about, e.g. a symbol or formula id.
   string scope = 2;
+  // Human-readable description of the issue.
   string message = 3;
 }
 
 // Result of cross-package catalog validation (duplicate ids, unknown tiers/sources,
 // unresolved symbol references).
 message ValidationReport {
+  // True iff no error-severity issue was found.
   bool passed = 1;
+  // Every issue found, error and warning severity.
   repeated ValidationIssue issues = 2;
+  // Total constants checked.
   int32 n_constants = 3;
+  // Total distinct quantities checked (deduplicated across domain packages).
   int32 n_quantities = 4;
+  // Total formulas checked.
   int32 n_formulas = 5;
 }
 
 // Dimensional consistency of one formula (natural-units mass dimensions of both sides).
 message DimensionCheck {
+  // The FormulaSpec.id this check covers.
   string formula_id = 1;
+  // True iff the left- and right-hand-side natural-units mass dimensions agree.
   bool consistent = 2;
+  // Natural-units mass dimension of the formula's left-hand side.
   double lhs_mass_dim = 3;
+  // Natural-units mass dimension of the formula's right-hand side.
   double rhs_mass_dim = 4;
+  // Human-readable verdict, e.g. "consistent (mass_dim 1)" or an INCONSISTENT/ERROR message.
   string detail = 5;
 }
 
 // Mass-dimension check over every formula in the catalog.
 message DimensionsReport {
+  // One DimensionCheck per catalog formula.
   repeated DimensionCheck checks = 1;
+  // Count of formulas whose sides fail to balance.
   int32 n_inconsistent = 2;
   // Rendered human-readable report.
   string markdown = 3;
@@ -156,17 +181,25 @@ message DimensionsReport {
 
 // One constant's unit-string-derived mass dimension vs its stored annotation.
 message UnitConversionCheck {
+  // Catalog constant symbol.
   string symbol = 1;
+  // The constant's stored unit string, e.g. "m^3/(kg*s^2)".
   string unit = 2;
+  // The constant's hand-annotated natural-units mass dimension.
   double stored_mass_dim = 3;
+  // Natural-units mass dimension derived by parsing `unit` (M - L - T + I + Theta).
   double derived_mass_dim = 4;
+  // True iff `derived_mass_dim` equals `stored_mass_dim`.
   bool matches = 5;
 }
 
 // Unit-system validation over every constant.
 message UnitsReport {
+  // One UnitConversionCheck per catalog constant.
   repeated UnitConversionCheck checks = 1;
+  // Count of constants whose stored and unit-derived mass dimensions disagree.
   int32 n_mismatches = 2;
+  // Rendered human-readable report.
   string markdown = 3;
 }
 
@@ -180,13 +213,17 @@ message GraphNode {
 
 // An edge of the relationship graph (formula "involves" symbol).
 message GraphEdge {
+  // Formula id (the edge always runs from a formula to a symbol it involves).
   string source = 1;
+  // Constant or quantity symbol the formula involves.
   string target = 2;
 }
 
 // The bipartite relationship map: formulas linked to the symbols they involve.
 message GraphReport {
+  // Every constant, quantity, and formula in the catalog, as graph nodes.
   repeated GraphNode nodes = 1;
+  // Every formula-to-symbol "involves" relationship.
   repeated GraphEdge edges = 2;
   // Rendered catalog digest.
   string digest_markdown = 3;
@@ -194,7 +231,9 @@ message GraphReport {
 
 // One dimensionless group found by Buckingham-pi analysis: product of symbols^exponents.
 message BuckinghamGroup {
+  // The quantity set this dimensionless group is built from.
   repeated string symbols = 1;
+  // Integer exponent of each symbol (same order as `symbols`) in the group's product.
   repeated int32 exponents = 2;
   // Numeric value of the group where all member values are known.
   optional double value = 3;
@@ -202,36 +241,49 @@ message BuckinghamGroup {
 
 // One Buckingham-pi analysis over a set of quantities.
 message BuckinghamSet {
+  // Human-readable name of the quantity set analyzed, e.g. "charged-lepton masses".
   string label = 1;
+  // The quantities analyzed together.
   repeated string symbols = 2;
+  // The independent dimensionless groups found for this set.
   repeated BuckinghamGroup groups = 3;
 }
 
 // Dimensionless-group enumeration: catalog natural-units mode and classic full-SI mode.
 message BuckinghamReport {
+  // Analysis within the catalog's own natural-units convention (one base dimension: mass).
   repeated BuckinghamSet catalog_mode = 1;
+  // Analysis in full SI base dimensions (mass, length, time, charge, temperature).
   repeated BuckinghamSet classic_mode = 2;
+  // Rendered human-readable report.
   string markdown = 3;
 }
 
 // One symbolic derivation: intermediates eliminated between catalog formulas.
 message DerivationResult {
+  // Human-readable description of the derivation, e.g. "M_W from charge, VEV, weak angle".
   string label = 1;
+  // The catalog formula ids combined to produce this derivation.
   repeated string source_formula_ids = 2;
   // Symbols eliminated by substitution.
   repeated string eliminated = 3;
   // validate (re-derives a known formula) | new (relation not stated in the catalog).
   string kind = 4;
+  // Left-hand side of the derived relation, after eliminating the intermediate symbol(s).
   string lhs = 5;
+  // Right-hand side of the derived relation, after eliminating the intermediate symbol(s).
   string rhs = 6;
   // Relative numeric residual at catalog values; absent if not numerically checkable.
   optional double residual = 7;
+  // Human-readable verdict, e.g. "verified exact" or "symbolic + dimensionally consistent (no numeric values)".
   string accuracy_note = 8;
 }
 
 // Curated symbolic-derivation results.
 message DeriveReport {
+  // Every curated derivation result.
   repeated DerivationResult derivations = 1;
+  // Rendered human-readable report.
   string markdown = 2;
 }
 
@@ -243,36 +295,52 @@ message RelationCandidate {
   map<string, int32> coefficients = 2;
   // Sigma distance given propagated measurement uncertainty.
   double sigma_score = 3;
+  // Sum of absolute exponents in the candidate relation — a simplicity score (lower is simpler).
   int32 complexity = 4;
   // Human-readable rendering of the relation.
   string formatted = 5;
+  // Human-readable significance verdict, e.g. "CANDIDATE worth investigating" or "not significant (~N of M expected by chance)".
   string verdict = 6;
 }
 
 // Numeric relation search: named symmetry hypotheses + blind small-integer scan + PSLQ
 // validation, sigma-scored with look-elsewhere accounting.
 message DiscoverReport {
+  // Pre-registered symmetry-hypothesis sigma tests, one rendered line each.
   repeated string named_hypothesis_lines = 1;
+  // Numeric relations found by the blind power-law scan over orphan constants.
   repeated RelationCandidate candidates = 2;
+  // Rendered human-readable report.
   string markdown = 3;
 }
 
 // Counters for one synthesis run/shard.
 message SynthesisStats {
+  // Catalog formula pairs sharing an eliminable symbol, considered in this shard.
   int32 pairs = 1;
+  // Symbol-elimination attempts performed (one per shared symbol per pair).
   int32 eliminations = 2;
+  // Elimination results that survived the complexity cap and produced a candidate equation.
   int32 candidates = 3;
+  // Candidates discarded as trivially true (both sides numerically identical).
   int32 tautologies = 4;
+  // Candidates discarded as numerically equivalent to an existing catalog formula.
   int32 known = 5;
+  // Candidates discarded as numerically equivalent to a relation already found this run.
   int32 dupes = 6;
+  // Candidates that were genuinely new and streamed as SynthesizedRelation events.
   int32 kept = 7;
 }
 
 // One relation produced by exhaustive formula synthesis.
 message SynthesizedRelation {
+  // Left-hand side of the synthesized relation.
   string lhs = 1;
+  // Right-hand side of the synthesized relation.
   string rhs = 2;
+  // Catalog formula ids the relation was derived from.
   repeated string parent_formula_ids = 3;
+  // The intermediate symbol solved out to produce this relation.
   string eliminated_symbol = 4;
   // 1 = pairwise, 2 = recombined survivor.
   int32 depth = 5;
@@ -280,14 +348,18 @@ message SynthesizedRelation {
   repeated string new_edges = 6;
   // Inherited weakest parent tier.
   string tier = 7;
+  // Relative numeric residual at catalog values; absent if not numerically checkable.
   optional double residual = 8;
 }
 
 // Request for one shard of an exhaustive synthesis run. Pairs are partitioned
 // deterministically by index modulo shard_count.
 message SynthesizeShardRequest {
+  // The full assembled catalog to synthesize over (identical across shards).
   Catalog catalog = 1;
+  // This shard's index, 0-based; pairs are assigned by index modulo shard_count.
   int32 shard_index = 2;
+  // Total number of shards the synthesis run is split across.
   int32 shard_count = 3;
   // Wall-clock budget for this shard; the node stops starting new candidates when spent.
   int32 max_wall_ms = 4;
@@ -296,7 +368,9 @@ message SynthesizeShardRequest {
 // One streamed synthesis event: a found relation, or the final counters.
 message SynthesizeEvent {
   oneof payload {
+    // A newly synthesized relation, if this event carries one.
     SynthesizedRelation relation = 1;
+    // The run's closing counters, sent as the last event of the stream.
     SynthesisStats final_stats = 2;
   }
   // True if the shard stopped early because its wall-clock budget was spent.
@@ -305,28 +379,42 @@ message SynthesizeEvent {
 
 // Betweenness centrality and articulation-point status of one graph node.
 message CentralityEntry {
+  // Constant, quantity, or formula id.
   string node = 1;
+  // Betweenness centrality in the catalog relationship graph (0-1).
   double betweenness = 2;
+  // True iff removing this node disconnects the graph (a cut vertex).
   bool articulation_point = 3;
 }
 
 // Graph-theoretic structure analysis: which nodes the connectivity of physics routes
 // through, and what removing each cut vertex severs.
 message StructureReport {
+  // Top-ranked nodes by betweenness centrality, plus any articulation points.
   repeated CentralityEntry centrality = 1;
+  // Every cut-vertex node id.
   repeated string articulation_points = 2;
+  // Rendered human-readable report.
   string markdown = 3;
 }
 
 // The combined result of a full catalog sweep (all unary engine checks).
 message SweepReport {
+  // ValidateCatalog's report.
   ValidationReport validation = 1;
+  // CheckDimensions' report.
   DimensionsReport dimensions = 2;
+  // CheckUnits' report.
   UnitsReport units = 3;
+  // BuildGraph's report.
   GraphReport graph = 4;
+  // Buckingham's report.
   BuckinghamReport buckingham = 5;
+  // DeriveRelations' report.
   DeriveReport derive = 6;
+  // DiscoverRelations' report.
   DiscoverReport discover = 7;
+  // AnalyzeStructure's report.
   StructureReport structure = 8;
   // Rendered summary of the whole sweep.
   string markdown_summary = 9;

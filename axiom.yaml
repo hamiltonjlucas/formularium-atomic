@@ -1,90 +1,121 @@
 name: hamiltonjlucas/formularium-atomic
-version: 0.3.0
+version: 0.3.1
 language: python
-description: 'Formularium atomic physics: Bohr radius, Rydberg, Compton wavelength, Thomson scattering,
-  Schwinger effect. 15 formula compute nodes (natural units, GeV powers) plus GetCatalog. Part of the
-  Formularium axiom-native physics catalog.'
+description: 'Formularium atomic physics: Bohr radius, Rydberg, Compton wavelength, Thomson scattering, Schwinger effect. 15 formula compute nodes (natural units, GeV powers) plus GetCatalog. Part of the Formularium axiom-native physics catalog.'
 license: Apache-2.0
 nodes:
-- name: A0FromCompton
-  input: A0FromComptonInput
-  output: FormulaResult
-- name: BohrMagneton
-  input: BohrMagnetonInput
-  output: FormulaResult
-- name: BohrRadius
-  input: BohrRadiusInput
-  output: FormulaResult
-- name: ClassicalERadius
-  input: ClassicalERadiusInput
-  output: FormulaResult
-- name: Compton
-  input: ComptonInput
-  output: FormulaResult
-- name: REFromA0
-  input: REFromA0Input
-  output: FormulaResult
-- name: ReFromAnomaly
-  input: ReFromAnomalyInput
-  output: FormulaResult
-- name: ReFromCompton
-  input: ReFromComptonInput
-  output: FormulaResult
-- name: RydbergConstant
-  input: RydbergConstantInput
-  output: FormulaResult
-- name: RydbergEnergy
-  input: RydbergEnergyInput
-  output: FormulaResult
-- name: RydbergFromBohr
-  input: RydbergFromBohrInput
-  output: FormulaResult
-- name: RydbergFromCompton
-  input: RydbergFromComptonInput
-  output: FormulaResult
-- name: Schwinger
-  input: SchwingerInput
-  output: FormulaResult
-- name: Thomson
-  input: ThomsonInput
-  output: FormulaResult
-- name: ThomsonFromBohr
-  input: ThomsonFromBohrInput
-  output: FormulaResult
-- name: GetCatalog
-  input: Empty
-  output: DomainCatalog
+    - name: A0FromCompton
+      input: A0FromComptonInput
+      output: FormulaResult
+    - name: BohrMagneton
+      input: BohrMagnetonInput
+      output: FormulaResult
+    - name: BohrRadius
+      input: BohrRadiusInput
+      output: FormulaResult
+    - name: ClassicalERadius
+      input: ClassicalERadiusInput
+      output: FormulaResult
+    - name: Compton
+      input: ComptonInput
+      output: FormulaResult
+    - name: REFromA0
+      input: REFromA0Input
+      output: FormulaResult
+    - name: ReFromAnomaly
+      input: ReFromAnomalyInput
+      output: FormulaResult
+    - name: ReFromCompton
+      input: ReFromComptonInput
+      output: FormulaResult
+    - name: RydbergConstant
+      input: RydbergConstantInput
+      output: FormulaResult
+    - name: RydbergEnergy
+      input: RydbergEnergyInput
+      output: FormulaResult
+    - name: RydbergFromBohr
+      input: RydbergFromBohrInput
+      output: FormulaResult
+    - name: RydbergFromCompton
+      input: RydbergFromComptonInput
+      output: FormulaResult
+    - name: Schwinger
+      input: SchwingerInput
+      output: FormulaResult
+    - name: Thomson
+      input: ThomsonInput
+      output: FormulaResult
+    - name: ThomsonFromBohr
+      input: ThomsonFromBohrInput
+      output: FormulaResult
+    - name: GetCatalog
+      input: Empty
+      output: DomainCatalog
 imports:
-- package: hamiltonjlucas/formularium-types
-  version: 0.3.0
-  messages:
-  - Catalog
-  - SynthesizedRelation
-  - Empty
-  - DimensionCheck
-  - UnitConversionCheck
-  - GraphNode
-  - GraphReport
-  - BuckinghamReport
-  - ConstantSpec
-  - ValidationReport
-  - GraphEdge
-  - BuckinghamGroup
-  - DiscoverReport
-  - FormulaSpec
-  - BuckinghamSet
-  - RelationCandidate
-  - SweepReport
-  - ValidationIssue
-  - SynthesisStats
-  - SynthesizeEvent
-  - QuantitySpec
-  - DerivationResult
-  - SynthesizeShardRequest
-  - StructureReport
-  - DimensionsReport
-  - UnitsReport
-  - FormulaResult
-  - DomainCatalog
-  - DeriveReport
-  - CentralityEntry
+    - package: hamiltonjlucas/formularium-types
+      version: 0.3.0
+      messages:
+        - Catalog
+        - SynthesizedRelation
+        - Empty
+        - DimensionCheck
+        - UnitConversionCheck
+        - GraphNode
+        - GraphReport
+        - BuckinghamReport
+        - ConstantSpec
+        - ValidationReport
+        - GraphEdge
+        - BuckinghamGroup
+        - DiscoverReport
+        - FormulaSpec
+        - BuckinghamSet
+        - RelationCandidate
+        - SweepReport
+        - ValidationIssue
+        - SynthesisStats
+        - SynthesizeEvent
+        - QuantitySpec
+        - DerivationResult
+        - SynthesizeShardRequest
+        - StructureReport
+        - DimensionsReport
+        - UnitsReport
+        - FormulaResult
+        - DomainCatalog
+        - DeriveReport
+        - CentralityEntry
+    - package: hamiltonjlucas/formularium-types
+      version: 0.3.1
+      messages:
+        - FormulaResult
+        - BuckinghamReport
+        - SynthesizedRelation
+        - FormulaSpec
+        - DimensionsReport
+        - UnitConversionCheck
+        - GraphNode
+        - BuckinghamSet
+        - DerivationResult
+        - ConstantSpec
+        - QuantitySpec
+        - DimensionCheck
+        - SynthesisStats
+        - SynthesizeShardRequest
+        - SweepReport
+        - ValidationIssue
+        - UnitsReport
+        - GraphReport
+        - Empty
+        - BuckinghamGroup
+        - DeriveReport
+        - DiscoverReport
+        - CentralityEntry
+        - ValidationReport
+        - SynthesizeEvent
+        - DomainCatalog
+        - Catalog
+        - GraphEdge
+        - RelationCandidate
+        - StructureReport

@@ -333,6 +333,7 @@ class AxiomMutationFlow(Protocol):
         async def handle(ax: AxiomContext, input: ReasonerOut) -> Ack:
             search_iid = ax.mutation.flow.add_node(
                 package="axiom/search-tools", version="0.4.0",
+                node_name="Search",
             )
             ax.mutation.flow.add_edge(
                 src_instance=ax.reflection.flow.position.current_instance,
@@ -345,10 +346,17 @@ class AxiomMutationFlow(Protocol):
         self,
         package: str,
         version: str,
+        node_name: str,
         canvas_position: "tuple[float, float] | None" = None,
         cell: "tuple[int, int] | None" = None,
     ) -> int: ...
     """Buffer an AddedNode. Returns the batch-local instance_id.
+
+    ``node_name`` declares the exact node to append. Any resolvable node is
+    addable — including nodes from the emitter's own package — and a package
+    may carry any number of mutation-capable nodes (mutation gap closure
+    P1/P2, 2026-08-01; supersedes the v1 one-mutation-entry-point-per-package
+    rule).
 
     ADR-086: pass ``cell=(col, row)`` to place the new node at a coarse-grid
     cell (the canvas snaps to the same grid; the worker derives pixels). ``cell``
